@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Hosting Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f4f6f8;
+            color: #1a1a1a;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #6264a7;
+            margin-top: 0;
+        }
+        .status {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f8f9fa;
+            border-left: 4px solid #6264a7;
+            padding: 12px 16px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+        button {
+            background: #6264a7;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #4e509a;
+        }
+        #click-result {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #2e7d32;
+        }
+        #timestamp {
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="status">✓ Page loaded successfully</div>
+        <h1>HTML Hosting Test</h1>
+        <p>If you can read this inside a Microsoft Teams tab, the iframe embed is working.</p>
+
+        <div class="info">
+            <strong>Page rendered at:</strong><br>
+            <span id="timestamp"></span>
+        </div>
+
+        <p><strong>JavaScript test:</strong> click the button below to confirm scripts execute inside the Teams iframe.</p>
+        <button onclick="testClick()">Click to test JavaScript</button>
+        <div id="click-result"></div>
+    </div>
+
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toString();
+
+        function testClick() {
+            const result = document.getElementById('click-result');
+            result.textContent = '✓ JavaScript is running. Clicked at ' + new Date().toLocaleTimeString();
+        }
+    </script>
+</body>
+</html>
